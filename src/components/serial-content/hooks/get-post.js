@@ -23,7 +23,7 @@ const useGetPost = (postLink, contentList) => {
   const navigate = useNavigate();
 
   useEffect(() => {
-    const postObject = getPost(postLink);
+    const postObject = getPost(postLink, contentList);
 
     if (! postObject) {
       navigate('/not-found')
