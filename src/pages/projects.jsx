@@ -1,15 +1,17 @@
 import '../App.css';
 import Monitor from '../layout/Monitor';
+import SerialContentList from '../components/serial-content/serial-content-list';
+import { projects } from '../content/projects';
 
-function About() {
+function Projects() {
   return (
     <Monitor>
-      <section className="monitor-screen-content">
+      <div className="media-content">
         <h2>Projetos</h2>
-        EM BREVE
-      </section>
+        <SerialContentList contentList={projects} basePath="/projects" thumb grid />
+      </div>
     </Monitor>
   );
 }
 
-export default About;
+export default Projects;

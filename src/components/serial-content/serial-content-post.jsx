@@ -17,14 +17,15 @@ function MarkdownPre({ children }) {
   return <pre>{children}</pre>;
 }
 
-function SerialCotentPost({ postLink }) {
-  const post = useGetPost(postLink);
+function SerialCotentPost({ postLink, contentList, header }) {
+  const post = useGetPost(postLink, contentList);
   const {content, isContentLoading} = useGetPostContent(postLink);
 
   return (
     <article>
       <h2>{post.title}</h2>
       <SerialContentDetails post={post} />
+      {header}
 
       <div className="serial-content-content">
         {isContentLoading ?
