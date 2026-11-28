@@ -8,7 +8,7 @@ function Projects() {
     <Monitor>
       <div className="media-content">
         <h2>Projetos</h2>
-        <SerialContentList contentList={projects} basePath="/projects" />
+        <SerialContentList contentList={projects} basePath="/projects" thumb grid />
       </div>
     </Monitor>
   );
