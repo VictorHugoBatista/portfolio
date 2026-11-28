@@ -74,6 +74,6 @@ export const projects = [
     ],
     demo: 'https://victorhugobatista.github.io/portfolio/',
     repo: 'https://github.com/VictorHugoBatista/portfolio',
-    image: null,
+    image: '/content/image/site-e-blog-home.png',
   },
 ];
