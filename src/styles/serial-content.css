@@ -193,6 +193,25 @@
   /* animation: content-loading-animation-bar-3 1s infinite alternate-reverse ease-in-out; */
 }
 
+.serial-content-list-item-links {
+  display: flex;
+  gap: 10px;
+  margin: 2px 15px 0;
+}
+
+.serial-content-list-item-links a {
+  color: var(--foreground);
+  display: inline-block;
+  font-size: 15px;
+  padding: 0;
+  text-decoration: none;
+}
+
+.serial-content-list-item-links a:hover,
+.serial-content-list-item-links a:focus-visible {
+  text-decoration: underline;
+}
+
 @media (min-width: 768px) {
   .serial-content-details-date {
     margin-bottom: 0;

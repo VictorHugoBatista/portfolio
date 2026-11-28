@@ -3,9 +3,8 @@ import { useNavigate } from 'react-router-dom';
 
 import { blog } from '../../../content/blog';
 
-// @todo get post from other content types (project, for example).
-const getPost = (link) => {
-  const [ post ] = blog
+const getPost = (link, contentList = blog) => {
+  const [ post ] = contentList
     .filter(post => post.link === link);
   if (! post) {
     return null;
@@ -14,7 +13,7 @@ const getPost = (link) => {
   return post;
 };
 
-const useGetPost = (postLink) => {
+const useGetPost = (postLink, contentList) => {
   const [post, setPost] = useState({
     title: '',
     date: '',
@@ -32,7 +31,7 @@ const useGetPost = (postLink) => {
     }
 
     setPost(postObject);
-  }, [postLink, navigate]);
+  }, [postLink, navigate, contentList]);
 
   return post;
 };

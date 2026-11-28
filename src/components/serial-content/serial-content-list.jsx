@@ -1,11 +1,11 @@
 import SerialContentListItem from "./layout/serial-content-list-item";
 
-function SerialContentList({ contentList }) {
+function SerialContentList({ contentList, basePath = '/blog' }) {
   return (
     <ul className="serial-content-list">
       {contentList.map(post => (
         <li>
-          <SerialContentListItem post={post} />
+          <SerialContentListItem post={post} basePath={basePath} />
         </li>
       ))}
     </ul>
