@@ -44,7 +44,7 @@ export const projects = [
     ],
     demo: null,
     repo: 'https://github.com/VictorHugoBatista/light-sdd-workflow',
-    image: null,
+    image: '/content/image/light-sdd-workflow.png',
   },
   {
     link: 'speedsnake',
