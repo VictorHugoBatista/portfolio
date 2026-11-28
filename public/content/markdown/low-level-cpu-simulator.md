@@ -1,4 +1,4 @@
-Um simulador didático de um computador von Neumann de 8 bits — a **MOS-6502** — com barramentos, memória primária e secundária, CPU microprogramada e assembler próprio. Tudo observável num dashboard no navegador, do hex dump ao sinal de cada barramento. O projeto nasceu da vontade de entender computadores por dentro, inspirado na série [*Como Computadores Funcionam?*](https://www.youtube.com/watch?v=8G80nuEyDN4) do Fabio Akita.
+Um simulador didático de um computador von Neumann de 8 bits — a **MOS-6502** — com barramentos, memória primária e secundária, CPU microprogramada, assembler próprio e uma plataforma de exercícios com save/load do progresso. Tudo observável num dashboard no navegador, do hex dump ao sinal de cada barramento. O projeto nasceu da vontade de entender computadores por dentro, inspirado na série [*Como Computadores Funcionam?*](https://www.youtube.com/watch?v=8G80nuEyDN4) do Fabio Akita.
 
 ![O boot pelo disco em execução: registradores, memória, barramentos e o terminal com o Ola, MOS-6502!](/portfolio/content/image/low-level-cpu-simulator-boot.png)
 
@@ -15,6 +15,10 @@ O dashboard traz os painéis do computador inteiro: controles de reset, passo de
 ### Assembler próprio, com CLI e no navegador
 
 O assembler monta tanto pela CLI (gerando `.bin` e `.lst`) quanto no próprio navegador: o painel de fonte deixa escrever o programa e montar na hora, com download do `.asm`. A aba de referência traz o de-para completo de opcodes em hexa, gerado da tabela congelada, o mapa de memória, os modos de endereçamento e a explicação de cada exemplo. E a memória secundária é disco de verdade: disco em setores com controlador em `$F000`, terminal em `$E800`, e boot pelo setor 0 — o loader do disco carrega e dispara o programa.
+
+### Plataforma de exercícios
+
+A aba de exercícios é uma plataforma de fixação com quatro trilhas — *Hello World*, *De C para assembly*, *Estruturas de dados* e *Segurança da informação* — somando 25 níveis, do primeiro `LDA`/`ADD`/`STA` até BFS em grafo e um setor de disco que só entra no sistema depois de verificado. Cada nível traz base teórica, enunciado, dicas em três degraus e casos de teste que rodam o programa numa máquina fresca, com valores diferentes nos endereços de entrada; o próximo nível só abre depois que o anterior passa, e cada rodada registra a melhor marca em ciclos. Na trilha *De C para assembly*, cada nível mostra a mesma lógica escrita nas duas linguagens, do `x = x + 1` à função completa com `JSR`/`RTS`. O progresso — níveis concluídos, rascunhos dos programas, dicas reveladas e melhores rodadas — fica salvo no navegador, e a aba de opções salva e carrega esse estado num arquivo `.json`: um *save game* para continuar de onde parou, em outra máquina e em outro navegador.
 
 ### Núcleo isomórfico
 
