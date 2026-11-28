@@ -1,4 +1,4 @@
-O [post anterior](/portfolio/#/blog/construindo-o-castle-of-basilisk-o-processo-ate-agora) deixou o Castle of Basilisk no meio da obra, e antes dele a conversa por aqui era toda de agentes de *IA*. Mas nos bastidores deste ano coube outra aula: voltei a estudar baixo nível, acompanhando a série [*Como Computadores Funcionam?*](https://www.youtube.com/watch?v=8G80nuEyDN4) do Fabio Akita, que ergue a computação do zero — do transistor ao *assembly*. E como teoria sem exercício evapora, meu caderno de exercícios virou projeto: construí um simulador de um computador von Neumann de 8 bits, **a MOS-6502** — barramentos, memória, disco, *assembler* próprio e cada byte visível no navegador. Aviso desde já: este post não ensina a teoria, que eu ainda estou aprendendo; ele conta a trajetória da construção. Aperte os cintos para mais uma viagem pelo ciberespaço — dessa vez, de barramento em barramento!
+O [post anterior](/portfolio/#/blog/construindo-o-castle-of-basilisk-o-processo-ate-agora) deixou o Castle of Basilisk no meio da obra, e antes dele a conversa por aqui era toda de agentes de *IA*. Mas nos bastidores deste ano coube outra aula: eu estava estudando C quando percebi que ainda havia uma grande lacuna de baixo nível a cobrir antes de voltar a uma linguagem como essa. Voltei à base, acompanhando a série [*Como Computadores Funcionam?*](https://www.youtube.com/watch?v=8G80nuEyDN4) do Fabio Akita, que ergue a computação do zero — do transistor ao *assembly*. E como teoria sem exercício evapora, meu caderno de exercícios virou projeto: construí um simulador de um computador von Neumann de 8 bits, **a MOS-6502** — barramentos, memória, disco, *assembler* próprio e cada byte visível no navegador. Aviso desde já: este post não ensina a teoria, que eu ainda estou aprendendo; ele conta a trajetória da construção. Aperte os cintos para mais uma viagem pelo ciberespaço — dessa vez, de barramento em barramento!
 
 ### Conhecendo o MOS-6502
 
@@ -25,6 +25,18 @@ O M4 deu memória secundária de verdade: disco em setores de 256 bytes empacota
 *A mesma execução no tema claro, para quem prefere o fósforo de papel*
 
 O M5 completou a ISA: registradores `X` e `Y`, *stack* na página `0x0100`, funções com `JSR`/`RTS`, modos indexados e as flags de *carry*, *overflow* e sinal. A prova de fechamento foi o `fib.asm`: fib(9) = 34, com função recursiva e *loop* de ponteiro na página zero. O M6 — *trace* mais rico e a documentação de fechamento — segue como próximo marco no plano.
+
+### O dever de casa virou plataforma
+
+Estudar com exercício pede exercício de verdade, e o simulador ganhou uma aba de exercícios que virou o meu dia a dia na máquina. São quatro trilhas — *Hello World*, *De C para assembly*, *Estruturas de dados* e *Segurança da informação* — somando vinte e cinco níveis, do primeiro `LDA`/`ADD`/`STA` até BFS em grafo e um setor de disco que só entra no sistema depois de verificado. Cada nível traz base teórica, enunciado, dicas em três degraus e casos de teste que rodam o programa numa máquina fresca, com valores diferentes nos endereços de entrada; o próximo nível só abre depois que o anterior passa, e cada rodada guarda a marca de melhor desempenho em ciclos. E o *loop* deste post se fecha aí: a trilha que mais tem a ver com a lacuna que me trouxe para cá é a que traduz o C — cada nível mostra a mesma lógica escrita nas duas linguagens, do `x = x + 1` até a função completa com `JSR`/`RTS`. Sigo fazendo e expandindo: a plataforma cresce junto com o estudo.
+
+![A aba de exercícios: a trilha Hello World com os níveis travados em sequência, o nível 1 aberto com base teórica, o problema e a verificação por casos de teste](/portfolio/content/image/low-level-cpu-simulator-exercicios.png)
+
+*A aba de exercícios: trilha Hello World com os níveis em sequência, o nível 1 aberto e a verificação que roda os casos numa máquina fresca*
+
+![A trilha De C para assembly: o nível 1 mostra a mesma lógica nas duas linguagens, com o x = x + 1 do C comentado ao lado do enunciado](/portfolio/content/image/low-level-cpu-simulator-exercicios-c.png)
+
+*Na trilha De C para assembly, o nível mostra a mesma lógica nas duas linguagens: o "x = x + 1" do C vira LDA, ADD e STA na máquina*
 
 ### O que a máquina ensinou de volta
 
