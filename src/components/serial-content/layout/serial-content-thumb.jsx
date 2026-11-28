@@ -1,4 +1,4 @@
-function SerialContentThumb({ post, className = 'serial-content-thumb' }) {
+function SerialContentThumb({ post, className = 'serial-content-thumb', alt = post.title }) {
   if (! post.image) {
     return (
       <div className={`${className} serial-content-thumb-placeholder`} aria-hidden="true">
@@ -24,7 +24,7 @@ function SerialContentThumb({ post, className = 'serial-content-thumb' }) {
     <img
       className={className}
       src={`${process.env.PUBLIC_URL}${post.image}`}
-      alt={post.title}
+      alt={alt}
     />
   );
 };

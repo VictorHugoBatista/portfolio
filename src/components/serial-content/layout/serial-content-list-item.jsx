@@ -8,7 +8,7 @@ function SerialContentListItem ({ post, basePath = '/blog', thumb = false }) {
   return (
     <div className={"serial-content-list-item"}>
       <Link to={`${basePath}/${link}`}>
-        {thumb && <SerialContentThumb post={post} />}
+        {thumb && <SerialContentThumb post={post} alt="" />}
         <div className="serial-content-list-item-title">
           <h3>{title}</h3>
         </div>
