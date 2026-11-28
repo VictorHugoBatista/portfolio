@@ -26,6 +26,8 @@ test('opens a project detail page from the projects list', () => {
   expect(
     screen.getByRole('heading', { level: 2, name: /castle of basilisk/i })
   ).toBeInTheDocument();
+  expect(screen.getByText('Demo')).toBeInTheDocument();
+  expect(screen.getByText('Repo')).toBeInTheDocument();
 });
 
 test('opens a blog post from the blog list', () => {

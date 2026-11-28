@@ -17,7 +17,7 @@ function MarkdownPre({ children }) {
   return <pre>{children}</pre>;
 }
 
-function SerialCotentPost({ postLink, contentList }) {
+function SerialCotentPost({ postLink, contentList, header }) {
   const post = useGetPost(postLink, contentList);
   const {content, isContentLoading} = useGetPostContent(postLink);
 
@@ -25,6 +25,7 @@ function SerialCotentPost({ postLink, contentList }) {
     <article>
       <h2>{post.title}</h2>
       <SerialContentDetails post={post} />
+      {header}
 
       <div className="serial-content-content">
         {isContentLoading ?

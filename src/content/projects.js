@@ -2,6 +2,9 @@ export const projects = [
   {
     link: 'castle-of-basilisk',
     title: 'Castle of Basilisk',
+    year: '2026',
+    language: 'Rust',
+    libs: [],
     tags: [
       'Rust',
       'WebAssembly',
@@ -15,6 +18,9 @@ export const projects = [
   {
     link: 'low-level-cpu-simulator',
     title: 'Low-level CPU simulator',
+    year: '2026',
+    language: 'TypeScript',
+    libs: ['SolidJS', 'Vite'],
     tags: [
       'TypeScript',
       '6502',
@@ -28,6 +34,9 @@ export const projects = [
   {
     link: 'light-sdd-workflow',
     title: 'Light SDD Workflow',
+    year: '2026',
+    language: null,
+    libs: [],
     tags: [
       'IA',
       'Agentes',
@@ -40,6 +49,9 @@ export const projects = [
   {
     link: 'speedsnake',
     title: 'SpeedSnake',
+    year: '2025',
+    language: 'JavaScript',
+    libs: ['React', 'Konva', 'Zustand'],
     tags: [
       'React',
       'Konva',
@@ -52,6 +64,9 @@ export const projects = [
   {
     link: 'site-e-blog',
     title: 'Site e blog',
+    year: '2025',
+    language: 'JavaScript',
+    libs: ['React', 'react-markdown', 'mermaid'],
     tags: [
       'React',
       'Frontend',
