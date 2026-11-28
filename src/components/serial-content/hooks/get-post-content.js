@@ -5,7 +5,7 @@ const useGetPostContent = (postLink) => {
   const [content, setContent] = useState('');
 
   useEffect(() => {
-    fetch(`/portfolio/content/markdown/${postLink}.md`)
+    fetch(`${process.env.PUBLIC_URL}/content/markdown/${postLink}.md`)
       .then(response => {
         response.text().then(content => {
           setContent(content);
