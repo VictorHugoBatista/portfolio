@@ -1,5 +1,9 @@
 Um simulador didático de um computador von Neumann de 8 bits — a **MOS-6502** — com barramentos, memória primária e secundária, CPU microprogramada e assembler próprio. Tudo observável num dashboard no navegador, do hex dump ao sinal de cada barramento. O projeto nasceu da vontade de entender computadores por dentro, inspirado na série [*Como Computadores Funcionam?*](https://www.youtube.com/watch?v=8G80nuEyDN4) do Fabio Akita.
 
+![O boot pelo disco em execução: registradores, memória, barramentos e o terminal com o Ola, MOS-6502!](/portfolio/content/image/low-level-cpu-simulator-boot.png)
+
+*O boot pelo disco em execução: o loader veio do setor 0, o programa do setor 1, e o terminal cumprimenta a máquina*
+
 ### O computador inteiro no navegador
 
 O dashboard traz os painéis do computador inteiro: controles de reset, passo de 1 clock, passo de 1 instrução, run/pause com velocidade ajustável e boot do disco; registradores em hexa e binário; hex dump da memória com regiões coloridas e a célula do último acesso acesa; monitor de barramentos com histórico; terminal de saída; e o listing do programa com o PC apontando a linha corrente — clique numa linha para marcar um breakpoint.

@@ -29,7 +29,7 @@ export const projects = [
     ],
     demo: 'https://victorhugobatista.github.io/low-level-cpu-simulator/',
     repo: 'https://github.com/VictorHugoBatista/low-level-cpu-simulator',
-    image: null,
+    image: '/content/image/low-level-cpu-simulator-boot.png',
   },
   {
     link: 'light-sdd-workflow',
