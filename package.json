@@ -27,6 +27,16 @@
     "predeploy": "npm run build",
     "deploy": "gh-pages -d build"
   },
+  "jest": {
+    "moduleNameMapper": {
+      "react-google-font": "<rootDir>/src/test/mocks/react-google-font.js",
+      "^react-router-dom$": "<rootDir>/node_modules/react-router-dom/dist/index.js",
+      "^react-router/dom$": "<rootDir>/node_modules/react-router/dist/development/dom-export.js",
+      "^react-ascii-text$": "<rootDir>/src/test/mocks/react-ascii-text.js",
+      "^react-markdown$": "<rootDir>/src/test/mocks/react-markdown.js",
+      "^mermaid$": "<rootDir>/src/test/mocks/mermaid.js"
+    }
+  },
   "eslintConfig": {
     "extends": [
       "react-app",
