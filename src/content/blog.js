@@ -1,5 +1,16 @@
 export const blog = [
   {
+    link: 'emulando-uma-cpu-8-bits-e-estudando-baixo-nivel',
+    title: 'Emulando uma CPU 8 bits e estudando baixo nível',
+    date: '28/11/2026',
+    tags: [
+      'Baixo Nível',
+      '6502',
+      'Devlog',
+      'Hardware',
+    ],
+  },
+  {
     link: 'construindo-o-castle-of-basilisk-o-processo-ate-agora',
     title: 'Construindo o Castle of Basilisk: o processo até agora',
     date: '13/11/2026',
