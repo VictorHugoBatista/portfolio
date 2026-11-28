@@ -23,6 +23,7 @@ O núcleo do simulador é isomórfico: não usa API de Node, então o mesmo cód
 ### Links úteis
 
  - [Low-level CPU simulator — abra o dashboard](https://victorhugobatista.github.io/low-level-cpu-simulator/)
+ - [Emulando uma CPU 8 bits e estudando baixo nível — o post do blog](/portfolio/#/blog/emulando-uma-cpu-8-bits-e-estudando-baixo-nivel)
  - [Repositório](https://github.com/VictorHugoBatista/low-level-cpu-simulator)
  - [PLAN.md — o plano de marcos do projeto](https://github.com/VictorHugoBatista/low-level-cpu-simulator/blob/main/PLAN.md)
  - [docs/ISA.md — a tabela de opcodes congelada](https://github.com/VictorHugoBatista/low-level-cpu-simulator/blob/main/docs/ISA.md)
