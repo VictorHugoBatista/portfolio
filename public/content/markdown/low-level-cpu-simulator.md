@@ -4,6 +4,10 @@ Um simulador didático de um computador von Neumann de 8 bits — a **MOS-6502**
 
 *O boot pelo disco em execução: o loader veio do setor 0, o programa do setor 1, e o terminal cumprimenta a máquina*
 
+![O mesmo boot em tema claro](/portfolio/content/image/low-level-cpu-simulator-light.png)
+
+*A mesma execução no tema claro, para quem prefere o fósforo de papel*
+
 ### O computador inteiro no navegador
 
 O dashboard traz os painéis do computador inteiro: controles de reset, passo de 1 clock, passo de 1 instrução, run/pause com velocidade ajustável e boot do disco; registradores em hexa e binário; hex dump da memória com regiões coloridas e a célula do último acesso acesa; monitor de barramentos com histórico; terminal de saída; e o listing do programa com o PC apontando a linha corrente — clique numa linha para marcar um breakpoint.
