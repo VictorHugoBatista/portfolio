@@ -38,6 +38,19 @@ Por padrão, a coleta vai para o `claude -p` e sai como uma linha por dia, no fo
 
 O limite de trinta palavras por linha é checado em código, não confiado ao modelo. Linhas que começam com `**` e passam do teto viram um pedido de encurtamento, repetido até duas vezes. Se o modelo insistir, o texto sai assim mesmo e um aviso vai para o `stderr`. O código pede, não corta. É a diferença entre um relatório que alguém escreveu e um texto mutilado no meio de uma palavra.
 
+### Tirar o cheiro de IA
+
+Frase curta não garante frase com cara de gente. O modelo entrega "Realização de ajustes robustos na busca de produtos, visando garantir uma experiência mais fluida ao cliente" com o tamanho certo e nenhuma alma. O padrão é reconhecível: vocabulário de chatbot, verbo virando substantivo pomposo, gerúndio em cascata, regra dos três, travessão no meio. Numa planilha de horas, isso chama atenção do jeito errado.
+
+O achado foi a skill [humanizer-pt-br](https://github.com/mackswendhell/humanizer-pt-br), que junta os padrões documentados de texto gerado por IA e ensina a reescrever cada um deles. Adaptei para o comando: o guia vem copiado no pacote, com a licença MIT e o commit de origem anotados. Depois da primeira resposta, as linhas passam por uma revisão com ele, antes da checagem de palavras, que continua valendo para o texto final. `--sem-humanizar` desliga a etapa, e `--guia-humanizer` imprime o guia para quando quem escreve é a sessão, no modo bruto.
+
+A revisão não pode virar reescrita criativa. O guia fala de personalidade, opinião e primeira pessoa, e nada disso cabe numa linha de planilha, então as regras do comando vencem o guia: mantém formato, data e ordem, não acrescenta fato nem opinião, e a frase continua com substantivo ("Ajuste de…", "Correção de…"), nunca com verbo em primeira pessoa. O exemplo que o próprio comando traz:
+
+```
+antes:  **09/12:** Realização de ajustes robustos na busca de produtos, visando garantir uma experiência mais fluida ao cliente
+depois: **09/12:** Ajuste na busca de produtos para o cliente achar o item pelo nome
+```
+
 ### Cada um escreve do jeito que o cliente lê
 
 A configuração fica fora do repositório, em `~/.config/relatorio-de-atividades/config.toml`, e todo campo é opcional porque o padrão já mora no código. Ali vão o modelo, as instruções de escrita, os exemplos de tom, o aviso de dia útil vazio, o limite de palavras e os padrões extras de pasta de sessão.
@@ -46,9 +59,9 @@ Os exemplos não são enfeite. É com eles que o modelo aprende o tamanho e a vo
 
 ### O que ele não faz
 
-O GitHub guarda cerca de noventa dias e trezentos eventos na API de eventos. Para período mais antigo, valem commits e sessões. O formato dos arquivos `.jsonl` do Claude Code é interno e pode mudar sem aviso. Erro de subprocesso é engolido e vira texto vazio, então um `git` ou um `gh` que falhou aparece como "sem atividade", que é o pior tipo de silêncio. E o limite de palavras depende de o modelo obedecer.
+O GitHub guarda cerca de noventa dias e trezentos eventos na API de eventos. Para período mais antigo, valem commits e sessões. O formato dos arquivos `.jsonl` do Claude Code é interno e pode mudar sem aviso. Erro de subprocesso é engolido e vira texto vazio, então um `git` ou um `gh` que falhou aparece como "sem atividade", que é o pior tipo de silêncio. O limite de palavras depende de o modelo obedecer, e a revisão pelo humanizer é mais uma chamada ao modelo: custa tempo, e quando ela falha o texto original segue sem aviso.
 
-Os doze testes cobrem a coleta e a renderização, com repositório git temporário e pastas de sessão falsas. O caminho do `gh` e o do `claude -p` ficam fora, porque pedem credencial e rede. Não vou mentir que foi só glória: o silêncio do erro foi um dos que mais me pegaram, e a lição foi a mesma de sempre. **O que não falha em voz alta não protege ninguém.**
+Os dezesseis testes cobrem a coleta, a renderização e a revisão, com repositório git temporário e pastas de sessão falsas. O caminho do `gh` e o do `claude -p` ficam fora, porque pedem credencial e rede. Não vou mentir que foi só glória: o silêncio do erro foi um dos que mais me pegaram, e a lição foi a mesma de sempre. **O que não falha em voz alta não protege ninguém.**
 
 ### O que sobrou
 
@@ -56,11 +69,14 @@ O ganho que eu queria não era automação pela automação. É que pedir passou
 
 A decisão de deixar o projeto agnóstico foi o que transformou um script em ferramenta. Solução amarrada a um cliente resolve um problema uma vez. Separar o que é mecanismo do que é o jeito daquele contrato é o que permite resolver o próximo sem começar do zero, e sem levar junto o nome que não devia sair do lugar.
 
+O humanizer entrou pelo mesmo princípio, um pouco ao contrário: em vez de escrever do zero o que tira o cheiro de IA, peguei o guia que alguém já tinha escrito e documentado, dei o crédito e ajustei o que não valia para uma linha de planilha. Nem toda peça do quebra-cabeça precisa ser autoral. Só precisa ser encaixada com critério.
+
 No fim, a ferramenta não lembra por mim. Ela só tira o imposto de reconstruir o passado, para que a memória sirva para o que ainda está por decidir, lembre-se disso!
 
 No mais, fiquem com os links:
 
  - [Repositório do relatorio-de-atividades](https://github.com/VictorHugoBatista/relatorio-de-atividades)
+ - [humanizer-pt-br — o guia que tira os traços de texto de IA](https://github.com/mackswendhell/humanizer-pt-br)
  - [Claude Code — a CLI que entra na coleta](https://docs.claude.com/en/docs/claude-code/overview)
  - [GitHub CLI — o `gh` por trás dos PRs, issues e reviews](https://cli.github.com)
 

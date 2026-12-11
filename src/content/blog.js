@@ -2,7 +2,7 @@ export const blog = [
   {
     link: 'um-relatorio-de-atividades-que-nao-depende-da-minha-memoria',
     title: 'Um relatório de atividades que não depende da minha memória',
-    date: '09/12/2026',
+    date: '11/12/2026',
     tags: [
       'Agentes',
       'Claude Code',
