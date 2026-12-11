@@ -2,7 +2,7 @@
 // Cria o arquivo markdown de um novo post e registra a entrada na listagem do blog.
 // Uso: node scaffold.mjs "Título do post" "Tag 1,Tag 2" [DD/MM/AAAA]
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -71,6 +71,7 @@ Obrigado e até mais o/
 PS: observação final opcional.
 `;
 
+mkdirSync(dirname(mdPath), { recursive: true });
 writeFileSync(mdPath, skeleton, 'utf8');
 
 const blogPath = join(root, 'src', 'content', 'blog.js');

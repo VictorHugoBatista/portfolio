@@ -13,9 +13,9 @@ describe('useGetPostContent', () => {
     delete global.fetch;
   });
 
-  it('carrega posts do diretório do blog por padrão', async () => {
+  it('carrega posts do diretório do blog', async () => {
     mockFetch('# post');
-    const { result } = renderHook(() => useGetPostContent('meu-post'));
+    const { result } = renderHook(() => useGetPostContent('meu-post', 'blog'));
 
     await waitFor(() => expect(result.current.isContentLoading).toBe(false));
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 
-const useGetPostContent = (postLink, contentType = 'blog') => {
+const useGetPostContent = (postLink, contentType) => {
   const [isContentLoading, setIsContentLoading] = useState(true);
   const [content, setContent] = useState('');
 
