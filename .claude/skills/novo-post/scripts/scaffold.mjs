@@ -2,7 +2,7 @@
 // Cria o arquivo markdown de um novo post e registra a entrada na listagem do blog.
 // Uso: node scaffold.mjs "Título do post" "Tag 1,Tag 2" [DD/MM/AAAA]
 
-import { readFileSync, writeFileSync, existsSync } from 'node:fs';
+import { readFileSync, writeFileSync, existsSync, mkdirSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -48,7 +48,7 @@ const tags = tagsArg
   .map(tag => tag.trim())
   .filter(Boolean);
 
-const mdPath = join(root, 'public', 'content', 'markdown', `${slug}.md`);
+const mdPath = join(root, 'public', 'content', 'markdown', 'blog', `${slug}.md`);
 if (existsSync(mdPath)) {
   console.error(`Já existe um post com o slug "${slug}": ${mdPath}`);
   process.exit(1);
@@ -71,6 +71,7 @@ Obrigado e até mais o/
 PS: observação final opcional.
 `;
 
+mkdirSync(dirname(mdPath), { recursive: true });
 writeFileSync(mdPath, skeleton, 'utf8');
 
 const blogPath = join(root, 'src', 'content', 'blog.js');
@@ -94,6 +95,6 @@ ${tagsBlock}  },
 
 writeFileSync(blogPath, source.replace(marker, marker + entry), 'utf8');
 
-console.log(`Post criado: public/content/markdown/${slug}.md`);
+console.log(`Post criado: public/content/markdown/blog/${slug}.md`);
 console.log(`Entrada adicionada ao topo de src/content/blog.js`);
 console.log(`Slug: ${slug} | Data: ${date} | Tags: ${tags.join(', ')}`);

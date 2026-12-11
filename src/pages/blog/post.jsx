@@ -8,7 +8,7 @@ function BlogPost() {
 
   return (
     <Monitor>
-      <SerialContentPost postLink={link} />
+      <SerialContentPost postLink={link} contentType="blog" />
     </Monitor>
   );
 }

@@ -16,6 +16,7 @@ function ProjectPost() {
         postLink={link}
         contentList={projects}
         header={<ProjectHeader project={project} />}
+        contentType="projects"
       />
     </Monitor>
   );
