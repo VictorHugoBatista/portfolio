@@ -48,7 +48,7 @@ const tags = tagsArg
   .map(tag => tag.trim())
   .filter(Boolean);
 
-const mdPath = join(root, 'public', 'content', 'markdown', `${slug}.md`);
+const mdPath = join(root, 'public', 'content', 'markdown', 'blog', `${slug}.md`);
 if (existsSync(mdPath)) {
   console.error(`Já existe um post com o slug "${slug}": ${mdPath}`);
   process.exit(1);
@@ -94,6 +94,6 @@ ${tagsBlock}  },
 
 writeFileSync(blogPath, source.replace(marker, marker + entry), 'utf8');
 
-console.log(`Post criado: public/content/markdown/${slug}.md`);
+console.log(`Post criado: public/content/markdown/blog/${slug}.md`);
 console.log(`Entrada adicionada ao topo de src/content/blog.js`);
 console.log(`Slug: ${slug} | Data: ${date} | Tags: ${tags.join(', ')}`);

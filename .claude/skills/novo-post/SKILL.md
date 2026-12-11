@@ -5,7 +5,7 @@ description: Escreve e publica um novo post no blog do portfólio, no formato e 
 
 # Novo post do blog
 
-Fluxo completo para criar um post no formato do blog (site React + conteúdo markdown em `public/content/markdown/`, listagem em `src/content/blog.js`).
+Fluxo completo para criar um post no formato do blog (site React + conteúdo markdown em `public/content/markdown/blog/`, listagem em `src/content/blog.js`).
 
 ## 1. Levantamento (antes de escrever)
 
@@ -15,7 +15,7 @@ Fluxo completo para criar um post no formato do blog (site React + conteúdo mar
 
 ## 2. Estilo
 
-- Leia os posts existentes em `public/content/markdown/` — são a referência viva de voz e formato.
+- Leia os posts existentes em `public/content/markdown/blog/` — são a referência viva de voz e formato.
 - Leia `references/estilo.md` — o guia completo de voz, estrutura, tipografia e convenções, com exemplos reais.
 - Escreva o rascunho completo em PT-BR seguindo o guia e mostre ao usuário antes de registrar nos arquivos.
 
@@ -36,7 +36,7 @@ Gere o arquivo e a entrada na listagem com o scaffold:
 node .claude/skills/novo-post/scripts/scaffold.mjs "Título do post" "Tag 1,Tag 2"
 ```
 
-O script cria `public/content/markdown/<slug>.md` (slug gerado do título, sem acentos) e insere a entrada no topo do array em `src/content/blog.js`, com a data de hoje em DD/MM/AAAA. Depois, escreva o rascunho aprovado dentro do arquivo criado.
+O script cria `public/content/markdown/blog/<slug>.md` (slug gerado do título, sem acentos) e insere a entrada no topo do array em `src/content/blog.js`, com a data de hoje em DD/MM/AAAA. Depois, escreva o rascunho aprovado dentro do arquivo criado.
 
 - Título e tags são do usuário; se não informou, pergunte antes de registrar.
 - Data: use a data atual por padrão; se o usuário passar uma data específica (`node scaffold.mjs "Título" "Tags" 25/12/2026`), use-a.

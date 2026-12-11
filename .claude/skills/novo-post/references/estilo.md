@@ -1,6 +1,6 @@
 # Guia de estilo — blog do Victor
 
-Destilado dos posts publicados em `public/content/markdown/`. Em caso de dúvida, os posts publicados vencem este guia.
+Destilado dos posts publicados em `public/content/markdown/blog/`. Em caso de dúvida, os posts publicados vencem este guia.
 
 ## Voz
 

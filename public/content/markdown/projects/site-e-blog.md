@@ -2,7 +2,7 @@ Este próprio site: portfólio e blog em um, escrito em React com Create React A
 
 ### Blog em markdown
 
-Cada post é um arquivo markdown em `public/content/markdown/`, buscado em tempo de execução e renderizado com react-markdown, com diagramas mermaid no meio do texto quando precisa. A listagem é um array JavaScript em `src/content/blog.js`, com os posts mais recentes primeiro. Escrever aqui é escrever markdown e commitar: sem CMS, sem banco, só o histórico do git como registro.
+Cada post é um arquivo markdown em `public/content/markdown/blog/`, buscado em tempo de execução e renderizado com react-markdown, com diagramas mermaid no meio do texto quando precisa. A listagem é um array JavaScript em `src/content/blog.js`, com os posts mais recentes primeiro. Escrever aqui é escrever markdown e commitar: sem CMS, sem banco, só o histórico do git como registro.
 
 ![A listagem do blog](/portfolio/content/image/site-e-blog-blog.png)
 
@@ -10,7 +10,7 @@ Cada post é um arquivo markdown em `public/content/markdown/`, buscado em tempo
 
 ### Projetos como conteúdo
 
-A seção de projetos segue o mesmo princípio: metadado no array `src/content/projects.js`, corpo em markdown buscado na hora, e os mesmos componentes de conteúdo serializado compartilhados entre blog e projetos, para listagem, detalhes e página de leitura. Um conteúdo só, duas seções.
+A seção de projetos segue o mesmo princípio: metadado no array `src/content/projects.js`, corpo em markdown em `public/content/markdown/projects/`, e os mesmos componentes de conteúdo serializado compartilhados entre blog e projetos, para listagem, detalhes e página de leitura. Um conteúdo só, duas seções.
 
 ![A grade da seção de projetos](/portfolio/content/image/site-e-blog-projects.png)
 

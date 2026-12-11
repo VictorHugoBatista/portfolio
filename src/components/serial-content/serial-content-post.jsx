@@ -17,9 +17,9 @@ function MarkdownPre({ children }) {
   return <pre>{children}</pre>;
 }
 
-function SerialCotentPost({ postLink, contentList, header }) {
+function SerialCotentPost({ postLink, contentList, header, contentType = 'blog' }) {
   const post = useGetPost(postLink, contentList);
-  const {content, isContentLoading} = useGetPostContent(postLink);
+  const {content, isContentLoading} = useGetPostContent(postLink, contentType);
 
   return (
     <article>
