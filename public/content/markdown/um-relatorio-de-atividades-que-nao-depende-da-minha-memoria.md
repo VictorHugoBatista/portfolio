@@ -12,15 +12,13 @@ Não vou fingir que nasceu genérico. A primeira versão existia para resolver a
 
 O problema era exatamente esse. Para usar em outro lugar, alguém teria que copiar tudo e editar as partes certas, sem saber quais eram.
 
-Essa é a armadilha clássica da automação pessoal. A solução funciona, então você para de olhar para ela. Só que ela não é uma ferramenta: é um trecho do seu *setup* que só existe naquele contexto.
+Essa é a armadilha clássica da automação pessoal. A solução funciona, então você para de olhar para ela. Só que aquilo não é uma ferramenta. É um trecho do seu *setup* que só existe naquele contexto.
 
 ### A decisão de tirar o cliente do código
 
 A virada foi separar duas coisas que estavam misturadas: o que é do mecanismo e o que é de quem usa. O código passou a saber coletar e montar a frase; a configuração passou a saber o tom, os exemplos, o modelo e os padrões de pasta. O que sobrou no repositório é genérico de propósito: nenhum nome de cliente, de pessoa ou de projeto, exemplos de frase que pertencem a cada configuração e saídas reais fora do versionamento, porque commit de cliente não vai para repositório público.
 
-A divisão também aparece dentro do código. O `cli.py` é a única parte que conhece o `claude -p`, os argumentos e a ordem das etapas. O `coletor.py` não sabe de modelo nem de configuração: recebe datas, autor e padrões, e devolve markdown. O `config.py` não chama nada externo, só lê o TOML e monta o texto de instrução. Três arquivos, cada um com uma responsabilidade, e a fronteira é justamente o que permite trocar o modelo ou o cliente sem tocar no resto.
-
-O próximo cliente entra como configuração, não como *fork*.
+A divisão também aparece dentro do código. O `cli.py` é a única parte que conhece o `claude -p`, os argumentos e a ordem das etapas. O `coletor.py` não sabe de modelo nem de configuração: recebe datas, autor e padrões, e devolve markdown. O `config.py` não chama nada externo, só lê o TOML e monta o texto de instrução. Três arquivos, cada um com uma responsabilidade, e a fronteira é justamente o que permite trocar o modelo ou o cliente sem tocar no resto. O próximo cliente entra como configuração, sem *fork*.
 
 ### De onde vêm os fatos
 
@@ -30,7 +28,7 @@ Do git, entram os commits do autor, sem repetir o mesmo assunto em *branches* di
 
 Do GitHub, via `gh`, entram *PRs* abertos e mergeados, *issues*, comentários, *reviews*, fechamentos e *pushes* no repositório do projeto. Das sessões do Claude Code, em `~/.claude/projects`, entram os pedidos do usuário, sem *sidechain*, sem mensagem de meta e sem comando interno.
 
-Aqui tem uma armadilha que custou caro para descobrir: a data de modificação do arquivo de sessão mente. Retomar uma sessão antiga muda o `mtime` dela, e o trabalho de hoje aparece como se fosse de duas semanas atrás. O filtro de verdade é o *timestamp* de cada mensagem; o `mtime` só serve para pular arquivos que nem vale abrir. E as *worktrees* fora da pasta do repositório contam do mesmo jeito, porque sessão feita em *branch* separada é trabalho do mesmo dia.
+Uma armadilha custou caro para descobrir: a data de modificação do arquivo de sessão mente. Retomar uma sessão antiga muda o `mtime` dela, e o trabalho de hoje aparece como se fosse de duas semanas atrás. O filtro de verdade é o *timestamp* de cada mensagem; o `mtime` só serve para pular arquivos que nem vale abrir. E as *worktrees* fora da pasta do repositório contam do mesmo jeito, porque sessão feita em *branch* separada é trabalho do mesmo dia.
 
 ### O texto é a parte fácil
 
@@ -69,7 +67,7 @@ O ganho que eu queria não era automação pela automação. É que pedir passou
 
 A decisão de deixar o projeto agnóstico foi o que transformou um script em ferramenta. Solução amarrada a um cliente resolve um problema uma vez. Separar o que é mecanismo do que é o jeito daquele contrato é o que permite resolver o próximo sem começar do zero, e sem levar junto o nome que não devia sair do lugar.
 
-O humanizer entrou pelo mesmo princípio, um pouco ao contrário: em vez de escrever do zero o que tira o cheiro de IA, peguei o guia que alguém já tinha escrito e documentado, dei o crédito e ajustei o que não valia para uma linha de planilha. Nem toda peça do quebra-cabeça precisa ser autoral. Só precisa ser encaixada com critério.
+O humanizer entrou pelo mesmo princípio, um pouco ao contrário. Em vez de escrever do zero o que tira o cheiro de IA, peguei um guia que alguém já tinha escrito e documentado, dei o crédito e ajustei o que não valia para uma linha de planilha. Não precisei ser autor de tudo.
 
 No fim, a ferramenta não lembra por mim. Ela só tira o imposto de reconstruir o passado, para que a memória sirva para o que ainda está por decidir, lembre-se disso!
 
