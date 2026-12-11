@@ -1,5 +1,21 @@
 export const projects = [
   {
+    link: 'relatorio-de-atividades',
+    title: 'Relatório de atividades',
+    year: '2026',
+    language: 'Python',
+    libs: [],
+    tags: [
+      'Python',
+      'CLI',
+      'GitHub',
+      'Claude Code',
+    ],
+    demo: null,
+    repo: 'https://github.com/VictorHugoBatista/relatorio-de-atividades',
+    image: null,
+  },
+  {
     link: 'castle-of-basilisk',
     title: 'Castle of Basilisk',
     year: '2026',
