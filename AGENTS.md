@@ -12,6 +12,7 @@ Site pessoal (portfólio + blog) em React com Create React App, publicado no Git
 - `public/content/image/` — imagens usadas nos posts
 - `src/content/blog.js` — listagem de posts (mais recente primeiro, data `DD/MM/AAAA`, de 2 a 4 *tags*)
 - `.claude/skills/novo-post/` — *skill* para escrever novos posts no formato do blog. Use sempre que o pedido envolver escrever, rascunhar ou revisar post: ela tem o guia de estilo completo e o *script* de *scaffold*.
+- `.claude/skills/humanizer-pt-br/` — *skill* que remove traços de escrita gerada por IA. Entra como etapa de revisão do `novo-post` e pode ser chamada para revisar texto já publicado.
 
 ## Regras de git e deploy — leia antes de qualquer operação
 
