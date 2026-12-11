@@ -1,5 +1,16 @@
 export const blog = [
   {
+    link: 'um-relatorio-de-atividades-que-nao-depende-da-minha-memoria',
+    title: 'Um relatório de atividades que não depende da minha memória',
+    date: '11/12/2026',
+    tags: [
+      'Agentes',
+      'Claude Code',
+      'Automação',
+      'Python',
+    ],
+  },
+  {
     link: 'emulando-uma-cpu-8-bits-e-estudando-baixo-nivel',
     title: 'Emulando uma CPU 8 bits e estudando baixo nível',
     date: '28/11/2026',
