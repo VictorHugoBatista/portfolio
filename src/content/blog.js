@@ -1,5 +1,16 @@
 export const blog = [
   {
+    link: 'habitando-o-castelo-do-basilisco',
+    title: 'Habitando o \'castelo do basilisco\'',
+    date: '21/12/2026',
+    tags: [
+      'Devlog',
+      'Game Design',
+      'Rust',
+      'WebAssembly',
+    ],
+  },
+  {
     link: 'um-relatorio-de-atividades-que-nao-depende-da-minha-memoria',
     title: 'Um relatório de atividades que não depende da minha memória',
     date: '11/12/2026',
