@@ -18,7 +18,7 @@ Contra eles o ladrão ganhou vida 4 e um golpe com tecla (`J` ou `Z`). Mãos, es
 
 ### Entrar e sair vivo já vale
 
-O portão `<` do térreo deixou de ser só a saída da vitória. Se você chegar nele com qualquer saque na sacola, uma rara lida na *run* ou uma peça de arma ou armadura que não seja a sua de origem, o jogo encerra em extração parcial: `VOCE SAIU VIVO.` A vitória continua sendo só a coroa, mas agora entrar e voltar com vida é um desfecho próprio.
+O portão `<` do térreo deixou de ser só a saída da vitória. Se você chegar nele com qualquer saque na sacola, uma rara lida na *run* ou uma peça de arma ou armadura que não seja o próprio do ladrão, o jogo encerra em extração parcial: `VOCE SAIU VIVO.` A vitória continua sendo só a coroa, mas agora entrar e voltar com vida é um desfecho próprio.
 
 O saque comum é um `¢` por tema: moeda velha no térreo, insígnia de cela na masmorra, cunha de chumbo nos canais e botão de osso na Bocarra. Nascem de 3 a 7 por andar, mais conforme a profundidade. A sacola tem contador separado para cada tipo, teto físico de 16 e rótulos nas réguas do HUD; cada duas relíquias carregadas aumentam em 1 o raio do seu passo, até +2. Sair carregado é sair barulhento. O pegar só falha no teto, e aí o `¢` fica no chão esperando você decidir o que deixar para trás.
 
@@ -46,7 +46,7 @@ A Bocarra nasceu como árvore de túneis de um tile com câmaras-beco. Contra um
 
 A relíquia rara `*` nasce de uma a duas vezes por *run*, em andares sorteados pela semente. Pisar nela abre um exame de três a quatro páginas na linha da voz, uma de cada vez, sem pausar o relógio: o mundo continua andando enquanto você lê, e ler no fundo da Bocarra é o gênero puro. A rara não ocupa espaço na sacola. Ela paga em memória: o texto entra no **códice**, que vive no `localStorage` do navegador e sobrevive à morte e à *run* perdida. Uma rara lida na *run* já basta para abrir o portão do térreo.
 
-O códice tem 23 textos possíveis e já nasce com dois que o ladrão sabe de nascença: o estilete e as roupas. No título, `+` marca o que é próprio dele, `*` marca a peça que está na estante agora, e a história sem marca é só história: a clava que você leu numa *run* morta continua no códice, mas não vira arma selecionável. A primeira pega de uma arma ou armadura dropada abre duas páginas de texto próprio; depois disso, o glifo da peça equipada fica na placa do HUD. O nome em jogo é o glifo, o texto é do códice.
+O códice tem 23 textos possíveis e já nasce com dois que o ladrão sabe de nascença: o estilete e as roupas. No CODICE, `+` marca o que é próprio dele, `*` marca a peça que está na estante agora, e a história sem marca é só história: a clava que você leu numa *run* morta continua no códice, mas não vira arma selecionável. A primeira pega de uma arma ou armadura dropada abre duas páginas de texto próprio; depois disso, o glifo da peça equipada fica na placa do HUD. O nome em jogo é o glifo, o texto é do códice.
 
 ![A tela do CODICE com duas colunas de textos, o texto selecionado na parte de baixo e os marcadores de próprio e de estante](/portfolio/content/image/castle-of-basilisk-codice.png)
 
@@ -58,7 +58,7 @@ O pacote leva ainda o material de *worldbuilding* que sustenta isso. O `QUEDA.md
 
 ### O custo de acertar
 
-O processo foi o mesmo de sempre, só que maior. Cada uma das nove fases entrou com cenário novo no `smoke` e número de bancada no *commit*. O `smoke` ganhou 3.695 linhas e a bancada do medo passou a rodar cinco cenários: normal, extrator, caçado, briga e exame. Nasceram também as bancadas de vitória por *loadout*, da rampa por fase e do duelo.
+O processo foi o mesmo de sempre, só que maior. Cada uma das nove fases entrou com cenário novo no `smoke`, e as mudanças de balanceamento levaram o número da bancada no *commit*. O `smoke` ganhou 3.695 linhas e a bancada do medo passou a rodar cinco cenários: normal, extrator, caçado, briga e exame. Nasceram também as bancadas de vitória por *loadout*, da rampa por fase e do duelo.
 
 Os números finais são honestos. O bot que tenta a coroa continua com 0 vitórias em 40 jogos; morre 32 vezes (19 pelo olhar, 6 pelo toque, 7 pelo aço) e trava em 8. O extrator que só quer sair vivo extrai em 17 de 40, com 14 mortes. Na bancada da briga, em que o bot só assiste os grupos se pegando, ela escolhe o brigão em 22 de 40 jogos, chega em 18, e o pico mediano de medo de quem assiste é 94. O jogo cobra até de quem só está olhando.
 
