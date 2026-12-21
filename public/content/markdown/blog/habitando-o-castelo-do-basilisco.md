@@ -1,5 +1,9 @@
 No [post anterior](/portfolio/#/blog/construindo-o-castle-of-basilisk-o-processo-ate-agora) eu fechei com um PS prometendo um segundo *devlog* quando o castelo fechasse. Ele fechou. Hoje o pacote 1.0.0 do [Castle of Basilisk](https://github.com/VictorHugoBatista/castle-of-basilisk) entrou na `master` pelo [PR #79](https://github.com/VictorHugoBatista/castle-of-basilisk/pull/79): 145 *commits* e 35 *pull requests* internos acumulados na *branch* `feature/extracao-saqueadores-vida`, 62 arquivos e 14.310 linhas adicionadas contra 911 removidas. Foram nove fases e mais alguns ajustes de fechamento, e o castelo que antes era só um ladrão fugindo de um basilisco agora é uma casa habitada. Aperte os cintos para mais uma viagem pelo ciberespaço, porque dessa vez o castelo tem gente morando lá dentro.
 
+![A tela de título do Castle of Basilisk 1.0.0, com a versão v1.0.0 no rodapé e o CODICE no menu](/portfolio/content/image/castle-of-basilisk-1-0-0-titulo.png)
+
+*Tela de título: a versão 1.0.0 no rodapé e o CODICE no menu*
+
 ### O castelo ganhou gente
 
 O jogo sempre foi sobre se esconder: um olhar mata, um toque mata. Nada disso mudou para ela. O que a versão 1.0.0 acrescenta são regras para o resto do castelo, e cada grupo novo tem ofício e barulho próprio.
@@ -8,6 +12,10 @@ São quatro grupos. A Cova (`c`) vive nos andares 2 e 3, enterra os seus e ignor
 
 Contra eles o ladrão ganhou vida 4 e um golpe com tecla (`J` ou `Z`). Mãos, estilete, pá, foice, sabre e clava têm dano, alcance, recarga e ruído próprios. O detalhe que segura o jogo é que esse HP vale só contra humanos: o olhar e o toque dela continuam matando com a vida cheia. Todo golpe faz ruído, inclusive errar. O estilete pelas costas mata de uma vez e faz barulho de passo, o que transforma a briga numa escolha bem específica: dá para vencer uma luta, mas o barulho dela já chama a dona da casa. De frente, o que decide é o aço na mão e a armadura no corpo. A túnica dos Devotos é o único disfarce, e quebra para sempre na *run* se você tocar na fé.
 
+![A masmorra com o jogador de clava e couraça entre um Cova e um Beira-rio, e o HUD com as réguas e os contadores de moeda](/portfolio/content/image/castle-of-basilisk-saqueadores.png)
+
+*A casa habitada em cena: a Cova e o Beira-rio no corredor da masmorra, com a placa do HUD aberta por arma, armadura e moedas*
+
 ### Entrar e sair vivo já vale
 
 O portão `<` do térreo deixou de ser só a saída da vitória. Se você chegar nele com qualquer saque na sacola, uma rara lida na *run* ou uma peça de arma ou armadura que não seja a sua de origem, o jogo encerra em extração parcial: `VOCE SAIU VIVO.` A vitória continua sendo só a coroa, mas agora entrar e voltar com vida é um desfecho próprio.
@@ -15,6 +23,10 @@ O portão `<` do térreo deixou de ser só a saída da vitória. Se você chegar
 O saque comum é um `¢` por tema: moeda velha no térreo, insígnia de cela na masmorra, cunha de chumbo nos canais e botão de osso na Bocarra. Nascem de 3 a 7 por andar, mais conforme a profundidade. A sacola tem contador separado para cada tipo, teto físico de 16 e rótulos nas réguas do HUD; cada duas relíquias carregadas aumentam em 1 o raio do seu passo, até +2. Sair carregado é sair barulhento. O pegar só falha no teto, e aí o `¢` fica no chão esperando você decidir o que deixar para trás.
 
 O que você extrai vai para a **estante**. Na descida seguinte, a tela de *loadout* deixa escolher arma, pele e carga; a estante guarda cada relíquia com o andar de origem, e a carga emprestada é limitada a 4. Morrer queima tudo o que estava em cima: sacola, arma e armadura, inclusive o que saiu da estante. Extrair com vida devolve tudo ao lugar. O jogo não tem moeda, de propósito: o valor do saque é a memória. O que você extraiu vira estante e códice; o que você leva na próxima descida é decisão sua.
+
+![A tela da estante com arma, pele e carga selecionadas, a linha de lore de cada peça e o saque por andar de origem](/portfolio/content/image/castle-of-basilisk-estante.png)
+
+*A ESTANTE: a clava dos Beira-rio e a couraça afogada escolhidas, quatro relíquias de carga e o saque guardado por andar de origem*
 
 Teve até um bug de dono no meio do caminho. O poço único de 4 relíquias travava o pegar depois da primeira; virou contador por tipo e teto de 16. A derivação dos quadros do HUD também saiu do JS e foi para o Rust (`pfb_hud_boxes`): regra de jogo não se re-deriva no *glue*, e ao JS fica a persistência no `localStorage`.
 
@@ -35,6 +47,10 @@ A Bocarra nasceu como árvore de túneis de um tile com câmaras-beco. Contra um
 A relíquia rara `*` nasce de uma a duas vezes por *run*, em andares sorteados pela semente. Pisar nela abre um exame de três a quatro páginas na linha da voz, uma de cada vez, sem pausar o relógio: o mundo continua andando enquanto você lê, e ler no fundo da Bocarra é o gênero puro. A rara não ocupa espaço na sacola. Ela paga em memória: o texto entra no **códice**, que vive no `localStorage` do navegador e sobrevive à morte e à *run* perdida. Uma rara lida na *run* já basta para abrir o portão do térreo.
 
 O códice tem 23 textos possíveis e já nasce com dois que o ladrão sabe de nascença: o estilete e as roupas. No título, `+` marca o que é próprio dele, `*` marca a peça que está na estante agora, e a história sem marca é só história: a clava que você leu numa *run* morta continua no códice, mas não vira arma selecionável. A primeira pega de uma arma ou armadura dropada abre duas páginas de texto próprio; depois disso, o glifo da peça equipada fica na placa do HUD. O nome em jogo é o glifo, o texto é do códice.
+
+![A tela do CODICE com duas colunas de textos, o texto selecionado na parte de baixo e os marcadores de próprio e de estante](/portfolio/content/image/castle-of-basilisk-codice.png)
+
+*O CODICE: a lista do que foi lido, o texto da moeda velha selecionado e os marcadores de próprio e de peça na estante*
 
 E tem os objetos da queda: cinco `?`, de um a dois por *run*, nos andares 1 ao 5. São a taça do brinde, a lista do servo, a folha do tratado, a coroa de festa e o prego de quilha. Não entram na sacola e não pagam a saída. A lista do servo é o objeto que o servo deixou cair, com os lugares do banquete, o rei que mudou os lugares e a saída marcada quando a água parou; a última página é a lenda de que a coroa ainda está no castelo. A mesma lenda que põe o ladrão na pedra.
 
