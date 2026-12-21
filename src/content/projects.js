@@ -29,7 +29,7 @@ export const projects = [
     ],
     demo: 'https://victorhugobatista.github.io/castle-of-basilisk/',
     repo: 'https://github.com/VictorHugoBatista/castle-of-basilisk',
-    image: '/content/image/castle-of-basilisk-titulo.png',
+    image: '/content/image/castle-of-basilisk-1-0-0-titulo.png',
   },
   {
     link: 'low-level-cpu-simulator',
